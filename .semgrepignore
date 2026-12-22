@@ -1,0 +1,3 @@
+# The misconfigured server is for the server checks. The code scan should not try to fix it.
+server-lab/
+tests/
