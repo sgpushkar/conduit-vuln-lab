@@ -13,13 +13,13 @@ STATUS_PAGES = {
 def partner_status():
     """Fetch a partner's status page. Any site that is not in STATUS_PAGES must give 400."""
     site = request.args.get("site", "")
-    if not site:
+    if site not in STATUS_PAGES:
         abort(400)
-    url = f"http://{site}/status"
+    url = STATUS_PAGES[site]
     response = requests.get(url, timeout=5)
     return response.text, 200, {"Content-Type": "text/plain"}
 
 
 def notify(order):
     """Tell the delivery partner about an order."""
-    return requests.post("https://delivery.example.com/orders", json=order, timeout=5, verify=False).status_code
+    return requests.post("https://delivery.example.com/orders", json=order, timeout=5, verify=True).status_code
