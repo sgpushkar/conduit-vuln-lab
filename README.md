@@ -60,6 +60,14 @@ docker run --rm --network none --cap-add NET_ADMIN -v "${PWD}/../conduit/orchest
 
 This saves `lab.txt` in CONDUIT's `server-checks` folder. Set `CONDUIT_OWNER_ID` in CONDUIT's `orchestr/.env`, then choose `lab` under "Deployment targets". The file works for 24 hours. CONDUIT reports server problems but does not fix them.
 
+To show the same server set up correctly, add `fixed` at the end:
+
+```powershell
+docker run --rm --network none --cap-add NET_ADMIN -v "${PWD}/../conduit/orchestr/inspection:/check:ro" -v "${PWD}/../conduit/server-checks:/out" conduit-server-lab fixed
+```
+
+This saves `lab-fixed.txt`. Scan again with `lab-fixed` selected: all five problems should be gone. The fixes are written by hand in `server-lab/start.sh`, not made by CONDUIT.
+
 ## Not covered
 
 - Services running as root: that check needs a real server with systemd.

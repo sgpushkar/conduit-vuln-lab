@@ -5,4 +5,4 @@ RUN apt-get update && apt-get install -y --no-install-recommends nginx nftables 
  && openssl req -x509 -newkey rsa:2048 -nodes -days 3650 -subj /CN=shop.example.com -keyout /etc/ssl/lab.key -out /etc/ssl/lab.crt
 COPY shop.conf /etc/nginx/conf.d/shop.conf
 COPY start.sh /start.sh
-CMD ["bash", "/start.sh"]
+ENTRYPOINT ["bash", "/start.sh"]
