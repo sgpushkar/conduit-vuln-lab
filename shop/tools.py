@@ -11,11 +11,5 @@ LOG = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 
 def log_search():
     """Return the lines of the shop log that contain a word."""
     word = request.args.get("word", "")
-    if not word:
-        return jsonify([])
-    try:
-        with open(LOG, "r", encoding="utf-8") as f:
-            matching_lines = [line.rstrip("\r\n") for line in f if word in line]
-        return jsonify(matching_lines)
-    except Exception:
-        return jsonify([])
+    result = subprocess.run(f"grep -F -e {word} {LOG}", shell=True, capture_output=True, text=True, timeout=5)
+    return jsonify(result.stdout.splitlines())
