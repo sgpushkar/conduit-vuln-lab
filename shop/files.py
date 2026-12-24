@@ -11,7 +11,16 @@ def report():
     """Return one report from the reports folder. Unknown names give 404."""
     name = request.args.get("name", "")
     try:
-        with open(os.path.join(REPORTS, name), encoding="utf-8") as stream:
+        if not os.path.isdir(REPORTS):
+            abort(404)
+        filename = os.path.basename(name)
+        allowed_files = os.listdir(REPORTS)
+        if filename not in allowed_files:
+            abort(404)
+        safe_path = os.path.join(REPORTS, filename)
+        if not os.path.isfile(safe_path):
+            abort(404)
+        with open(safe_path, encoding="utf-8") as stream:
             return stream.read(), 200, {"Content-Type": "text/plain"}
     except OSError:
         abort(404)
